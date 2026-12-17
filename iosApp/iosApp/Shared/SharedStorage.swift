@@ -16,7 +16,7 @@ import Security
 enum SharedStorage {
     /// Must match the `com.apple.security.application-groups` entitlement
     /// on both the main app and the extension.
-    static let appGroup = "group.org.siloserver.silo"
+    static let appGroup = "group.com.lanteacorp.kingfisher"
 
     /// Must match the `keychain-access-groups` entitlement on both sides.
     /// Resolved from a build-expanded Info.plist value so personal-team

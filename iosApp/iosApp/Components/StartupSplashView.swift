@@ -58,69 +58,74 @@ struct StartupSplashView: View {
     }
 }
 
-/// Paints one frame of the splash. Layers are drawn in the generated order
-/// so the mark occludes the wordmark while it slides out from behind it.
 private struct StartupSplashCanvas: View {
     let frame: Double
 
-    /// Each layer's outline, built once; a frame only transforms it.
-    private static let layerPaths: [Path] = StartupSplashAnimation.layers.map { layer in
-        var path = Path()
-        for shape in layer.paths {
-            path.move(to: CGPoint(x: shape.start.0, y: shape.start.1))
-            for segment in shape.segments {
-                path.addCurve(to: segment.end, control1: segment.c1, control2: segment.c2)
-            }
-            path.closeSubpath()
-        }
-        return path
-    }
-
-    private static let layerColors: [Color] = StartupSplashAnimation.layers.map {
-        Color(red: $0.color.r, green: $0.color.g, blue: $0.color.b)
-    }
+    private static let bird = path(StartupSplashAnimation.bird)
+    private static let wordmark = path(StartupSplashAnimation.wordmark)
 
     var body: some View {
         Canvas(rendersAsynchronously: false) { context, size in
             let scale = size.width / StartupSplashAnimation.compositionSize.width
             context.scaleBy(x: scale, y: scale)
+            let time = frame / StartupSplashAnimation.framesPerSecond
 
-            for (index, layer) in StartupSplashAnimation.layers.enumerated() where frame >= layer.inPoint {
-                let position = Self.interpolate(layer.position, at: frame)
-                let layerScale = Self.interpolate(layer.scale, at: frame)
-                let transform = CGAffineTransform(translationX: position.x, y: position.y)
-                    .scaledBy(x: layerScale.x / 100, y: layerScale.y / 100)
-                    .translatedBy(x: -layer.anchor.x, y: -layer.anchor.y)
-                context.fill(
-                    Self.layerPaths[index].applying(transform),
-                    with: .color(Self.layerColors[index]),
-                    style: FillStyle(eoFill: true)
+            let progress = Self.drawProgress(at: time)
+            if progress > 0 {
+                context.stroke(
+                    Self.bird.trimmedPath(from: 0, to: progress),
+                    with: .color(.white),
+                    style: StrokeStyle(lineWidth: StartupSplashAnimation.strokeWidth, lineCap: .round, lineJoin: .round)
                 )
+            }
+
+            let opacity = Self.wordmarkOpacity(at: time)
+            if opacity > 0 {
+                context.fill(Self.wordmark, with: .color(.white.opacity(opacity)))
             }
         }
     }
 
-    /// Linear interpolation between neighbouring keyframes; the source
-    /// animation bakes its easing into dense keyframes.
-    private static func interpolate(_ keyframes: [StartupSplashAnimation.K], at frame: Double) -> CGPoint {
-        guard let first = keyframes.first else { return .zero }
-        if frame <= first.t || keyframes.count == 1 { return point(first) }
-        for index in 1..<keyframes.count {
-            let next = keyframes[index]
-            guard frame <= next.t else { continue }
-            let previous = keyframes[index - 1]
-            let span = next.t - previous.t
-            let progress = span > 0 ? (frame - previous.t) / span : 1
-            return CGPoint(
-                x: previous.v[0] + (next.v[0] - previous.v[0]) * progress,
-                y: previous.v[1] + (next.v[1] - previous.v[1]) * progress
-            )
-        }
-        return point(keyframes[keyframes.count - 1])
+    private static func drawProgress(at time: Double) -> Double {
+        let span = StartupSplashAnimation.drawEnd - StartupSplashAnimation.drawStart
+        let progress = min(max((time - StartupSplashAnimation.drawStart) / span, 0), 1)
+        let ease = StartupSplashAnimation.easeFraction
+        let speed = 1 / (1 - ease)
+        if progress < ease { return speed * progress * progress / (2 * ease) }
+        if progress > 1 - ease { return 1 - speed * (1 - progress) * (1 - progress) / (2 * ease) }
+        return speed * (progress - ease / 2)
     }
 
-    private static func point(_ keyframe: StartupSplashAnimation.K) -> CGPoint {
-        CGPoint(x: keyframe.v[0], y: keyframe.v[1])
+    private static func wordmarkOpacity(at time: Double) -> Double {
+        let span = StartupSplashAnimation.wordmarkFadeEnd - StartupSplashAnimation.wordmarkFadeStart
+        let progress = min(max((time - StartupSplashAnimation.wordmarkFadeStart) / span, 0), 1)
+        return progress * progress * (3 - 2 * progress)
+    }
+
+    private static func path(_ data: [Double]) -> Path {
+        var path = Path()
+        var index = 0
+        while index < data.count {
+            switch data[index] {
+            case 0:
+                path.move(to: CGPoint(x: data[index + 1], y: data[index + 2]))
+                index += 3
+            case 1:
+                path.addLine(to: CGPoint(x: data[index + 1], y: data[index + 2]))
+                index += 3
+            case 2:
+                path.addCurve(
+                    to: CGPoint(x: data[index + 5], y: data[index + 6]),
+                    control1: CGPoint(x: data[index + 1], y: data[index + 2]),
+                    control2: CGPoint(x: data[index + 3], y: data[index + 4])
+                )
+                index += 7
+            default:
+                path.closeSubpath()
+                index += 1
+            }
+        }
+        return path
     }
 }
 

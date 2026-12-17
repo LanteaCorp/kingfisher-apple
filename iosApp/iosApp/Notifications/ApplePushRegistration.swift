@@ -54,7 +54,7 @@ extension ApplePushDisplayTargetStore {
 }
 
 enum ApplePushRegistrationWire {
-    static let defaultTopic = "org.siloserver.silo"
+    static let defaultTopic = "com.lanteacorp.kingfisher"
     static let privatePushMode = "private_push"
     static let offPushMode = "off"
 

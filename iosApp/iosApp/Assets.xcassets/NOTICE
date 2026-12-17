@@ -1,20 +1,29 @@
-SILO BRAND ASSETS — NOTICE
-==========================
+KINGFISHER BRAND ASSETS — NOTICE
+================================
 
-The files in this directory (and its subdirectories) that constitute Silo brand
-assets — including the Silo logo, wordmark, app icons, and other visual-identity
-files — are:
+The files in this directory (and its subdirectories) that constitute Kingfisher
+brand assets — including the Kingfisher logo, wordmark, app icons, and other
+visual-identity files — are:
 
-    Copyright (c) 2026 Silo Media L.L.C. All rights reserved.
+    Copyright (c) 2026 LanteaCorp, a Lantea LLC company. All rights reserved.
 
-These brand assets are TRADEMARKS of Silo Media L.L.C. They are NOT licensed
-under the GNU Affero General Public License (AGPL-3.0-or-later) that covers the
-Silo source code, nor under any other open-source license.
+These brand assets are NOT licensed under the GNU Affero General Public License
+(AGPL-3.0-or-later) that covers the source code, nor under any other
+open-source license.
 
 If you redistribute or fork this software, you MUST remove or replace these
-brand assets. You may not use the Silo name or logo as the identity of a
-modified or redistributed version, and you may not publish a Silo-branded app to
-any app store without written permission from Silo Media L.L.C.
+brand assets. You may not use the Kingfisher name or logo as the identity of a
+modified or redistributed version without written permission from LanteaCorp.
 
-See TRADEMARK.md for the full Silo Trademark & Brand Policy, including the
-permitted referential uses (e.g. "compatible with Silo").
+Built on Silo
+-------------
+
+Kingfisher is a fork of Silo (https://github.com/Silo-Server), an open-source
+project by Silo Media L.L.C. and contributors, and is not affiliated with or
+endorsed by Silo Media L.L.C. The Silo source code is used under
+AGPL-3.0-or-later; see LICENSE.
+
+Silo and the Silo logo are trademarks of Silo Media L.L.C. Any Silo brand
+assets that remain in this directory are Copyright (c) 2026 Silo Media L.L.C.,
+all rights reserved, and are covered by the Silo Trademark & Brand Policy in
+TRADEMARK.md.
