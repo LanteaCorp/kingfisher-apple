@@ -15,7 +15,7 @@ struct SiloControlMiniBar: View {
     @Environment(\.nowPlayingAccessoryIsInline) private var isInline
 
     private var targetName: String {
-        controller.engagedTargetName ?? "Silo TV"
+        controller.engagedTargetName ?? "Kingfisher TV"
     }
 
     /// The TV is reachable and playing: only then is there a title to show

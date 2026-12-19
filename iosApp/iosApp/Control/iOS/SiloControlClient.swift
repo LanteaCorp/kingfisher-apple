@@ -1535,7 +1535,7 @@ final class SiloControlClient {
         attachNowPlayingIfNeeded()
         updateNowPlayingArtwork(contentId: contentId)
         nowPlaying.update(
-            title: state.title.isEmpty ? "Silo TV" : state.title, // i18n-ignore: product name on the lock screen
+            title: state.title.isEmpty ? "Kingfisher TV" : state.title, // i18n-ignore: product name on the lock screen
             duration: state.duration,
             position: clock.displayTime(),
             isPlaying: clock.isPlaying(),

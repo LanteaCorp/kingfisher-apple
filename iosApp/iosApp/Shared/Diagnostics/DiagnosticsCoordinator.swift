@@ -425,6 +425,7 @@ actor DiagnosticsCoordinator {
         destination: DiagnosticsDestinationChoice? = nil,
         foreground: StartupContentPrefetcher.ForegroundProfiles? = nil
     ) async throws -> DiagnosticsStatusSnapshot {
+        guard DiagnosticsFeatureState.kingfisherDiagnosticsEnabled else { throw APIv2Error.serverUpdateRequired }
         let destination = destination ?? destinationStore.selectedDestination
         let requestGeneration = statusRefreshEpoch.begin(destination: destination)
         if destination == .hosted {
@@ -1018,6 +1019,7 @@ actor DiagnosticsCoordinator {
     }
 
     func upload(report: PendingReport, automatic: Bool = false) async -> DiagnosticsUploadDecision {
+        guard DiagnosticsFeatureState.kingfisherDiagnosticsEnabled else { return .keptRetryable }
         let destination = report.binding.binding.destinationChoice
         if automatic, destination != .selfHosted { return .keptRetryable }
         if destination == .hosted, report.state.hostedRemoteShortID == nil {
@@ -1902,7 +1904,7 @@ actor DiagnosticsCoordinator {
         let occurredAt = lastKnownAliveAt.map(DiagnosticsTimestamp.string(from:))
             ?? DiagnosticsTimestamp.string(from: capturedAt)
         let crash = DiagnosticsCrashInfo(
-            summary: "Silo did not shut down cleanly last time",
+            summary: "Kingfisher did not shut down cleanly last time",
             stackExcerpt: nil,
             thread: nil,
             foreground: true,
@@ -3075,6 +3077,7 @@ actor DiagnosticsCoordinator {
     }
 
     nonisolated private static func breadcrumbCaptureEnabledUncached() -> Bool {
+        guard DiagnosticsFeatureState.kingfisherDiagnosticsEnabled else { return false }
         // Eligibility is resolved for the selected destination on every profile change.
         breadcrumbContextLock.lock()
         let profileEligible = activeProfileBreadcrumbEligible

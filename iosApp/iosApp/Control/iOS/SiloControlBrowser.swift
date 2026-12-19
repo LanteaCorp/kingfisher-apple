@@ -173,7 +173,7 @@ final class SiloControlBrowser {
         }
         return SiloControlTarget(
             id: txt["id"] ?? "\(endpoint)",
-            name: txt["name"] ?? (transport.isRoku ? "Roku" : "Silo TV"),
+            name: txt["name"] ?? (transport.isRoku ? "Roku" : "Kingfisher TV"),
             endpoint: endpoint,
             serverId: serverId,
             serverName: txt["serverName"],

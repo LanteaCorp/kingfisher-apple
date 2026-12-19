@@ -1,7 +1,7 @@
 import Foundation
 
 enum SiloLegalLinks {
-    static let privacyPolicy = URL(string: "https://siloserver.org/privacy")!
+    static let privacyPolicy = URL(string: "https://kingfisherserver.com/privacy")!
     static let repository = URL(string: "https://github.com/LanteaCorp/kingfisher-apple")!
 
     /// The published source archive for this build. Release lanes stamp it as

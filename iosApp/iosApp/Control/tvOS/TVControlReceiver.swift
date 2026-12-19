@@ -246,7 +246,7 @@ final class TVControlReceiver {
     private func refreshAdvertisement() {
         guard listener != nil,
               let serverId = RemotePlaybackIdentityManager.shared.effectiveServerId else { return }
-        let serverName = RemotePlaybackIdentityManager.shared.effectiveServerName ?? "Silo"
+        let serverName = RemotePlaybackIdentityManager.shared.effectiveServerName ?? "Kingfisher"
         listenerGeneration += 1
         listener?.cancel()
         listener = nil
@@ -470,7 +470,7 @@ final class TVControlReceiver {
         case .handoffOffer(let offer):
             guard (controller.negotiatedVersion ?? 0) >= 2, let controllerDeviceId = controller.deviceId else {
                 sendHandoffCancel(offer.requestId, reason: "version_unsupported",
-                                  message: "Update Silo on both devices to continue.", to: controller) // i18n-ignore: sent to the phone, English (D44)
+                                  message: "Update Kingfisher on both devices to continue.", to: controller) // i18n-ignore: sent to the phone, English (D44)
                 return
             }
             beginHandoff(offer, from: controller, controllerDeviceId: controllerDeviceId)
@@ -490,7 +490,7 @@ final class TVControlReceiver {
             pending.approvalSignal?.signalApproved()
         case .launch(let launch):
             guard controller.isAuthorized else {
-                sendError(code: "unauthorized", message: "Connect with a matching Silo account first.", to: controller) // i18n-ignore: sent to the phone, English (D44)
+                sendError(code: "unauthorized", message: "Connect with a matching Kingfisher account first.", to: controller) // i18n-ignore: sent to the phone, English (D44)
                 return
             }
             if (controller.negotiatedVersion ?? 0) >= 2 {
@@ -510,7 +510,7 @@ final class TVControlReceiver {
             handleLaunch(launch, from: controller)
         case .control(let command):
             guard controller.isAuthorized else {
-                sendError(code: "unauthorized", message: "Connect with a matching Silo account first.", to: controller) // i18n-ignore: sent to the phone, English (D44)
+                sendError(code: "unauthorized", message: "Connect with a matching Kingfisher account first.", to: controller) // i18n-ignore: sent to the phone, English (D44)
                 return
             }
             guard controller.commandBudget.allow() else {
@@ -552,7 +552,7 @@ final class TVControlReceiver {
         guard hello.role == .phone,
               let version = SiloControlProtocol.negotiatedVersion(with: hello.supportedVersions),
               let serverId = hello.serverId, !serverId.isEmpty else {
-            sendError(code: "version_unsupported", message: "Update Silo on both devices to continue.", to: controller) // i18n-ignore: sent to the phone, English (D44)
+            sendError(code: "version_unsupported", message: "Update Kingfisher on both devices to continue.", to: controller) // i18n-ignore: sent to the phone, English (D44)
             closeController(controller.id, reason: SiloControlCloseReason.unauthorized)
             return
         }
@@ -573,7 +573,7 @@ final class TVControlReceiver {
         // to complete server-mediated identity handoff.
         guard matchesServer || version >= 2 else {
             sendError(code: "server_mismatch",
-                      message: "This Apple TV is connected to a different Silo server.", to: controller) // i18n-ignore: sent to the phone, English (D44)
+                      message: "This Apple TV is connected to a different Kingfisher server.", to: controller) // i18n-ignore: sent to the phone, English (D44)
             closeController(controller.id, reason: SiloControlCloseReason.unauthorized)
             return
         }
@@ -1010,7 +1010,7 @@ final class TVControlReceiver {
             serverIdentity: launchIdentity
         ) else {
             sendError(code: "server_mismatch",
-                      message: "This Apple TV is connected to a different Silo server.", to: controller) // i18n-ignore: sent to the phone, English (D44)
+                      message: "This Apple TV is connected to a different Kingfisher server.", to: controller) // i18n-ignore: sent to the phone, English (D44)
             return
         }
 
@@ -1326,7 +1326,7 @@ final class TVControlReceiver {
                 sendState(to: controller)
             } else if !controller.isAuthorized, wasAuthorized, !ownIdentityEnded {
                 sendError(code: "server_mismatch",
-                          message: "This Apple TV is now playing from a different Silo server.", // i18n-ignore: sent to the phone, English (D44)
+                          message: "This Apple TV is now playing from a different Kingfisher server.", // i18n-ignore: sent to the phone, English (D44)
                           to: controller)
             }
         }

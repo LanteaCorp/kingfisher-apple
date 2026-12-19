@@ -123,7 +123,7 @@ enum HostedDiagnosticsAPIError: Error, Equatable {
 
 actor HostedDiagnosticsAPI {
     static let defaultBaseURL: URL = {
-        guard let url = URL(string: "https://diagnostics.siloserver.org") else {
+        guard let url = URL(string: "https://diagnostics.invalid") else {
             fatalError("The hosted diagnostics URL must be valid.")
         }
         return url
@@ -381,6 +381,7 @@ actor HostedDiagnosticsAPI {
     }
 
     private func request(path: String, method: String) throws -> URLRequest {
+        guard DiagnosticsFeatureState.kingfisherDiagnosticsEnabled else { throw HostedDiagnosticsAPIError.invalidBaseURL }
         guard baseURL.scheme?.lowercased() == "https",
               baseURL.host != nil,
               baseURL.path.isEmpty || baseURL.path == "/",

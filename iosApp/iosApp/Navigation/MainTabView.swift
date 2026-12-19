@@ -745,7 +745,7 @@ struct MainTabView: View {
     }
 
     private var sidebarTitle: String {
-        serverRegistry.activeServer?.displayName ?? "Silo"
+        serverRegistry.activeServer?.displayName ?? "Kingfisher"
     }
 
     #if os(iOS)

@@ -2,6 +2,8 @@
 import Foundation
 
 enum DiagnosticsFeatureState: Equatable {
+    static let kingfisherDiagnosticsEnabled = false
+
     case loading
     case available
     case disabledByServer

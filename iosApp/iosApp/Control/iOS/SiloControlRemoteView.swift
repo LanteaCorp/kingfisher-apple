@@ -292,7 +292,7 @@ struct SiloControlRemoteView: View {
             Image(systemName: "appletvremote.gen4")
                 .font(.system(size: 44, weight: .medium))
                 .foregroundStyle(Color.siloOnSurface)
-            Text(.castRemoteConnectedTo(controller.activeTarget?.name ?? "Silo TV"))
+            Text(.castRemoteConnectedTo(controller.activeTarget?.name ?? "Kingfisher TV"))
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Color.siloOnSurface)
             Text(.castRemoteIdleHint)
@@ -306,7 +306,7 @@ struct SiloControlRemoteView: View {
     private var reconnectingView: some View {
         VStack(spacing: 18) {
             ProgressView()
-            Text(.remoteReconnectingTo(controller.lastTarget?.name ?? "Silo TV"))
+            Text(.remoteReconnectingTo(controller.lastTarget?.name ?? "Kingfisher TV"))
                 .font(.headline)
                 .foregroundStyle(Color.siloSecondaryText)
             (controller.lastTarget?.transport.isRoku == true
@@ -351,7 +351,7 @@ struct SiloControlRemoteView: View {
                 .tint(Color.siloOnSurface)
             } else {
                 ProgressView()
-                Text(.castRemoteConnectingTo(controller.activeTarget?.name ?? "Silo TV"))
+                Text(.castRemoteConnectingTo(controller.activeTarget?.name ?? "Kingfisher TV"))
                     .font(.headline)
                     .foregroundStyle(Color.siloSecondaryText)
             }
@@ -652,7 +652,7 @@ struct RemoteNowPlayingContent: View {
     private var transitionStatusLabel: some View {
         let resolvedTarget = targetName.flatMap { $0.isEmpty ? nil : $0 }
         if pendingLaunch?.phase == .connecting {
-            Text(.castRemoteConnectingTo(resolvedTarget ?? "Silo TV"))
+            Text(.castRemoteConnectingTo(resolvedTarget ?? "Kingfisher TV"))
         } else {
             let phaseLabel: LocalizedStringResource = {
                 if let pending = pendingLaunch {

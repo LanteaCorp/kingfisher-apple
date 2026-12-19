@@ -508,7 +508,7 @@ final class ServerDiscovery {
             return nil
         }
         let name = await identity.fetchServerName(serverURL: origin, timeout: ServerDiscoveryProtocol.probeTimeout)
-            ?? instanceName ?? "Silo"
+            ?? instanceName ?? "Kingfisher"
         return DiscoveredServer(serverId: id, name: name, url: origin, route: .localNetwork)
     }
 
@@ -522,7 +522,7 @@ final class ServerDiscovery {
                 group.addTask {
                     guard let resolution = await resolver.resolve(name: name) else { return nil }
                     let label = await identity.fetchServerName(
-                        serverURL: resolution.origin, timeout: ServerDiscoveryProtocol.probeTimeout) ?? "Silo"
+                        serverURL: resolution.origin, timeout: ServerDiscoveryProtocol.probeTimeout) ?? "Kingfisher"
                     return DiscoveredServer(serverId: resolution.serverId, name: label, url: resolution.origin, route: .overlay)
                 }
             }
